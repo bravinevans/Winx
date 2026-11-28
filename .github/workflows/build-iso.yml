@@ -54,9 +54,11 @@ jobs:
           # Render WinX SVG logo into a non-conflicting PNG path
           rsvg-convert -w 128 -h 128 profile/airootfs/usr/share/pixmaps/winx-logo.svg -o /tmp/build-profile/airootfs/usr/share/pixmaps/winx-watermark.png
 
-          # Overwrite Plymouth's watermark AFTER pacman installs plymouth
+          # Overwrite Plymouth watermark and rebuild linux-zen initramfs with archiso hooks
           cat << 'EOF' >> /tmp/build-profile/airootfs/root/customize_airootfs.sh
+          set -e
           cp -f /usr/share/pixmaps/winx-watermark.png /usr/share/plymouth/themes/spinner/watermark.png
+          mkinitcpio -p linux-zen
           EOF
 
           # Enable Plymouth quiet splash in GRUB, Syslinux, and EFI boot configs
